@@ -50,7 +50,18 @@ const YoutubeForm = () => {
     setValue,
     watch,
   } = form;
-  const { errors, touchedFields, dirtyFields, isDirty, isValid } = formState;
+
+  const {
+    errors,
+    touchedFields,
+    dirtyFields,
+    isDirty,
+    isValid,
+    isSubmitting,
+    isSubmitted,
+    isSubmitSuccessful,
+    submitCount,
+  } = formState;
 
   const { fields, append, remove } = useFieldArray({
     name: "phNumbers",
@@ -89,7 +100,7 @@ const YoutubeForm = () => {
     return () => subscription.unsubscribe();
   }, [watch]);
 
-  const disabled = !isDirty || !isValid;
+  const disabled = !isDirty || !isValid || isSubmitting;
 
   renderCount++;
   return (
