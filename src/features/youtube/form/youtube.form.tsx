@@ -3,12 +3,17 @@
 import { DevTool } from "@hookform/devtools";
 import { useForm } from "react-hook-form";
 
+let renderCount = 0;
+
 const YoutubeForm = () => {
   const form = useForm();
   const { register } = form;
 
   return (
     <div>
+      <h1 className="text-2xl font-bold">Youtube Form</h1>
+      <p className="mb-4">Render Count: {renderCount / 2}</p>
+
       <form className="flex flex-col gap-4">
         <div className="flex flex-row gap-2">
           <label htmlFor="username">Username:</label>
