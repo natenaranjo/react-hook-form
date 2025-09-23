@@ -25,18 +25,59 @@ const YoutubeForm = () => {
       <h1 className="text-2xl font-bold">Youtube Form</h1>
       <p className="mb-4">Render Count: {renderCount / 2}</p>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        noValidate
+        className="flex flex-col gap-4"
+      >
         <div className="flex flex-row gap-2">
           <label htmlFor="username">Username:</label>
-          <input type="text" id="username" {...register("username")} />
+          <input
+            type="text"
+            id="username"
+            {...register("username", {
+              required: {
+                value: true,
+                message: "Username is required",
+              },
+              minLength: { value: 3, message: "Min length is 3" },
+              maxLength: { value: 15, message: "Max length is 15" },
+            })}
+          />
         </div>
         <div className="flex flex-row gap-2">
           <label htmlFor="email">Email:</label>
-          <input type="email" id="email" {...register("email")} />
+          <input
+            type="email"
+            id="email"
+            {...register("email", {
+              required: {
+                value: true,
+                message: "Email is required",
+              },
+              pattern: {
+                value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+                message: "Invalid email address",
+              },
+            })}
+          />
         </div>
         <div className="flex flex-row gap-2">
           <label htmlFor="channel">Channel:</label>
-          <input type="text" id="channel" {...register("channel")} />
+          <input
+            type="text"
+            id="channel"
+            {...register("channel", {
+              required: {
+                value: true,
+                message: "Channel is required",
+              },
+              minLength: { value: 3, message: "Min length is 3" },
+              maxLength: { value: 15, message: "Max length is 15" },
+              validate: (value) =>
+                value.toLowerCase() !== "admin" || "Nice try!",
+            })}
+          />
         </div>
 
         <div className="flex justify-center">
