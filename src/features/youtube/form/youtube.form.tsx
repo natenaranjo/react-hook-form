@@ -11,6 +11,7 @@ type FormValues = {
     twitter: string;
     facebook: string;
   };
+  phoneNumbers: string[];
 };
 
 let renderCount = 0;
@@ -22,9 +23,10 @@ const YoutubeForm = () => {
       email: "batman@example.com",
       channel: "Codevolution",
       social: {
-        twitter: "",
-        facebook: "",
+        twitter: "Codevolution",
+        facebook: "Codevolution",
       },
+      phoneNumbers: ["", ""],
     },
     mode: "onBlur",
   });
@@ -133,6 +135,26 @@ const YoutubeForm = () => {
             type="text"
             id="facebook"
             {...register("social.facebook")}
+            className={`border p-2 border-gray-300`}
+          />
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <label htmlFor="primary-phone">Primary Phone:</label>
+          <input
+            type="text"
+            id="primary-phone"
+            {...register("phoneNumbers.0")}
+            className={`border p-2 border-gray-300`}
+          />
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <label htmlFor="secondary-phone">Secondary Phone:</label>
+          <input
+            type="text"
+            id="secondary-phone"
+            {...register("phoneNumbers.1")}
             className={`border p-2 border-gray-300`}
           />
         </div>
