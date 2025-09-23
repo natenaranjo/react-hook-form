@@ -49,7 +49,7 @@ const YoutubeForm = () => {
     setValue,
     watch,
   } = form;
-  const { errors } = formState;
+  const { errors, touchedFields, dirtyFields, isDirty } = formState;
 
   const { fields, append, remove } = useFieldArray({
     name: "phNumbers",
