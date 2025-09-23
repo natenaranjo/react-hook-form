@@ -1,6 +1,7 @@
 "use client";
 
-import { useForm, useFieldArray, FieldErrors } from "react-hook-form";
+import { useFieldArray, useForm } from "react-hook-form";
+import type { FieldErrors } from "react-hook-form";
 import { DevTool } from "@hookform/devtools";
 import { Each } from "@/components/general/each";
 import { useEffect } from "react";
@@ -49,7 +50,7 @@ const YoutubeForm = () => {
     setValue,
     watch,
   } = form;
-  const { errors, touchedFields, dirtyFields, isDirty } = formState;
+  const { errors, touchedFields, dirtyFields, isDirty, isValid } = formState;
 
   const { fields, append, remove } = useFieldArray({
     name: "phNumbers",
@@ -87,6 +88,8 @@ const YoutubeForm = () => {
     });
     return () => subscription.unsubscribe();
   }, [watch]);
+
+  const disabled = !isDirty || !isValid;
 
   renderCount++;
   return (
@@ -311,7 +314,12 @@ const YoutubeForm = () => {
 
           <button
             type="submit"
-            className="w-1/2 rounded-2xl bg-blue-500 px-4 py-2 text-white hover:bg-blue-600"
+            disabled={disabled}
+            className={`w-1/2 rounded-2xl px-4 py-2  ${
+              disabled
+                ? "bg-neutral-800 text-neutral-700 cursor-not-allowed"
+                : "bg-blue-500 hover:bg-blue-600 text-neutral-100"
+            }`}
           >
             Submit
           </button>
