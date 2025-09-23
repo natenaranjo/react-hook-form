@@ -12,7 +12,15 @@ type FormValues = {
 let renderCount = 0;
 
 const YoutubeForm = () => {
-  const form = useForm<FormValues>();
+  const form = useForm<FormValues>({
+    defaultValues: {
+      username: "Batman",
+      email: "batman@example.com",
+      channel: "",
+    },
+    mode: "onBlur",
+  });
+
   const { control, formState, handleSubmit, register } = form;
   const { errors } = formState;
 
