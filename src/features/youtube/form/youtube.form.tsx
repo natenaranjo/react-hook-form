@@ -13,7 +13,8 @@ let renderCount = 0;
 
 const YoutubeForm = () => {
   const form = useForm<FormValues>();
-  const { register, control, handleSubmit } = form;
+  const { control, formState, handleSubmit, register } = form;
+  const { errors } = formState;
 
   const onSubmit = (data: FormValues) => {
     console.info("Form submitted:", data);
@@ -21,7 +22,7 @@ const YoutubeForm = () => {
 
   renderCount++;
   return (
-    <div>
+    <div className="w-full max-w-md p-4">
       <h1 className="text-2xl font-bold">Youtube Form</h1>
       <p className="mb-4">Render Count: {renderCount / 2}</p>
 
@@ -30,7 +31,7 @@ const YoutubeForm = () => {
         noValidate
         className="flex flex-col gap-4"
       >
-        <div className="flex flex-row gap-2">
+        <div className="flex flex-col gap-2">
           <label htmlFor="username">Username:</label>
           <input
             type="text"
@@ -43,9 +44,13 @@ const YoutubeForm = () => {
               minLength: { value: 3, message: "Min length is 3" },
               maxLength: { value: 15, message: "Max length is 15" },
             })}
+            className={`border p-2 ${
+              errors.username ? "border-red-500" : "border-gray-300"
+            }`}
           />
+          <p>{errors.username?.message}</p>
         </div>
-        <div className="flex flex-row gap-2">
+        <div className="flex flex-col gap-2">
           <label htmlFor="email">Email:</label>
           <input
             type="email"
@@ -60,9 +65,13 @@ const YoutubeForm = () => {
                 message: "Invalid email address",
               },
             })}
+            className={`border p-2 ${
+              errors.email ? "border-red-500" : "border-gray-300"
+            }`}
           />
+          <p>{errors.email?.message}</p>
         </div>
-        <div className="flex flex-row gap-2">
+        <div className="flex flex-col gap-2">
           <label htmlFor="channel">Channel:</label>
           <input
             type="text"
@@ -77,7 +86,11 @@ const YoutubeForm = () => {
               validate: (value) =>
                 value.toLowerCase() !== "admin" || "Nice try!",
             })}
+            className={`border p-2 ${
+              errors.channel ? "border-red-500" : "border-gray-300"
+            }`}
           />
+          <p>{errors.channel?.message}</p>
         </div>
 
         <div className="flex justify-center">
