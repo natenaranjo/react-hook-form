@@ -39,6 +39,11 @@ const YoutubeForm = () => {
       age: 0,
       dob: new Date(),
     },
+    mode: "onBlur",
+    reValidateMode: "onBlur",
+    criteriaMode: "all",
+    shouldFocusError: true,
+    shouldUnregister: false,
   });
 
   const {
