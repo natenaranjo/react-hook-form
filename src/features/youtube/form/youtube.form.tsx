@@ -1,10 +1,12 @@
 "use client";
 
-import { useFieldArray, useForm } from "react-hook-form";
-import type { FieldErrors } from "react-hook-form";
-import { DevTool } from "@hookform/devtools";
-import { Each } from "@/components/general/each";
 import { useEffect } from "react";
+import { useFieldArray, useForm } from "react-hook-form";
+import type { FieldErrors, Resolver } from "react-hook-form";
+import { DevTool } from "@hookform/devtools";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Each } from "@/components/general/each";
+import { schema } from "./schema";
 
 type FormValues = {
   username: string;
@@ -39,6 +41,7 @@ const YoutubeForm = () => {
       age: 0,
       dob: new Date(),
     },
+    resolver: zodResolver(schema) as unknown as Resolver<FormValues>,
     mode: "onBlur",
     reValidateMode: "onBlur",
     criteriaMode: "all",
