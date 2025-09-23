@@ -1,26 +1,23 @@
 import { useForm } from "react-hook-form";
 
 const YoutubeForm = () => {
-  const { register, handleSubmit } = useForm();
-
-  const onSubmit = (data) => {
-    console.log(data);
-  };
+  const form = useForm();
+  const { register } = form;
 
   return (
     <div>
       <form className="flex flex-col gap-4">
         <div className="flex flex-row gap-2">
           <label htmlFor="username">Username:</label>
-          <input type="text" name="username" id="username" />
+          <input type="text" id="username" {...register("username")} />
         </div>
         <div className="flex flex-row gap-2">
           <label htmlFor="email">Email:</label>
-          <input type="email" name="email" id="email" />
+          <input type="email" id="email" {...register("email")} />
         </div>
         <div className="flex flex-row gap-2">
           <label htmlFor="channel">Channel:</label>
-          <input type="text" name="channel" id="channel" />
+          <input type="text" id="channel" {...register("channel")} />
         </div>
 
         <div className="flex justify-center">
