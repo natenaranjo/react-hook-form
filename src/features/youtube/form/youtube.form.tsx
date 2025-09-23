@@ -40,7 +40,15 @@ const YoutubeForm = () => {
     },
   });
 
-  const { control, formState, handleSubmit, register, watch } = form;
+  const {
+    control,
+    formState,
+    getValues,
+    handleSubmit,
+    register,
+    setValue,
+    watch,
+  } = form;
   const { errors } = formState;
 
   const { fields, append, remove } = useFieldArray({
@@ -54,6 +62,19 @@ const YoutubeForm = () => {
 
   const handleAddPhoneNumber = () => {
     append({ number: "" });
+  };
+
+  const handleSetValue = () => {
+    setValue("username", "Superman", {
+      shouldValidate: true,
+      shouldDirty: true,
+      shouldTouch: true,
+    });
+    setValue("email", "superman@example.com", {
+      shouldValidate: true,
+      shouldDirty: true,
+      shouldTouch: true,
+    });
   };
 
   useEffect(() => {
@@ -264,7 +285,23 @@ const YoutubeForm = () => {
           </div>
         </div>
 
-        <div className="flex justify-center">
+        <div className="flex justify-center gap-2">
+          <button
+            type="button"
+            onClick={handleSetValue}
+            className="w-1/2 rounded-2xl bg-gray-500 px-4 py-2 text-white hover:bg-gray-600"
+          >
+            Set Field
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {}}
+            className="w-1/2 rounded-2xl bg-red-500 px-4 py-2 text-white hover:bg-gray-600"
+          >
+            Reset
+          </button>
+
           <button
             type="submit"
             className="w-1/2 rounded-2xl bg-blue-500 px-4 py-2 text-white hover:bg-blue-600"
