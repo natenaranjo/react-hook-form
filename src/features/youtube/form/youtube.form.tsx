@@ -1,6 +1,12 @@
-import React from "react";
+import { useForm } from "react-hook-form";
 
 const YoutubeForm = () => {
+  const { register, handleSubmit } = useForm();
+
+  const onSubmit = (data) => {
+    console.log(data);
+  };
+
   return (
     <div>
       <form className="flex flex-col gap-4">
