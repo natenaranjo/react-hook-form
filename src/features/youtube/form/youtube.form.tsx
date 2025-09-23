@@ -7,6 +7,10 @@ type FormValues = {
   username: string;
   email: string;
   channel: string;
+  social: {
+    twitter: string;
+    facebook: string;
+  };
 };
 
 let renderCount = 0;
@@ -16,7 +20,11 @@ const YoutubeForm = () => {
     defaultValues: {
       username: "Batman",
       email: "batman@example.com",
-      channel: "",
+      channel: "Codevolution",
+      social: {
+        twitter: "",
+        facebook: "",
+      },
     },
     mode: "onBlur",
   });
@@ -86,6 +94,7 @@ const YoutubeForm = () => {
           />
           <p>{errors.email?.message}</p>
         </div>
+
         <div className="flex flex-col gap-2">
           <label htmlFor="channel">Channel:</label>
           <input
@@ -106,6 +115,26 @@ const YoutubeForm = () => {
             }`}
           />
           <p>{errors.channel?.message}</p>
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <label htmlFor="twitter">Twitter:</label>
+          <input
+            type="text"
+            id="twitter"
+            {...register("social.twitter")}
+            className={`border p-2 border-gray-300`}
+          />
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <label htmlFor="facebook">Facebook:</label>
+          <input
+            type="text"
+            id="facebook"
+            {...register("social.facebook")}
+            className={`border p-2 border-gray-300`}
+          />
         </div>
 
         <div className="flex justify-center">
