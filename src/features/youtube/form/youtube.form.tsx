@@ -1,3 +1,4 @@
+import { DevTool } from "@hookform/devtools";
 import { useForm } from "react-hook-form";
 
 const YoutubeForm = () => {
@@ -29,6 +30,8 @@ const YoutubeForm = () => {
           </button>
         </div>
       </form>
+
+      <DevTool control={form.control} />
     </div>
   );
 };
