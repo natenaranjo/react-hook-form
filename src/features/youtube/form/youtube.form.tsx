@@ -211,7 +211,10 @@ const YoutubeForm = () => {
           <input
             type="text"
             id="twitter"
-            {...register("social.twitter")}
+            {...register("social.twitter", {
+              disabled: watch("channel") === "",
+              required: "Twitter is required",
+            })}
             className={`border p-2 border-gray-300`}
           />
         </div>
