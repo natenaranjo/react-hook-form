@@ -16,6 +16,8 @@ type FormValues = {
   phNumbers: {
     number: string;
   }[];
+  age: number;
+  dob: Date;
 };
 
 let renderCount = 0;
@@ -32,6 +34,8 @@ const YoutubeForm = () => {
       },
       phoneNumbers: ["", ""],
       phNumbers: [{ number: "" }],
+      age: 0,
+      dob: new Date(),
     },
     mode: "onBlur",
   });
@@ -109,6 +113,46 @@ const YoutubeForm = () => {
             }`}
           />
           <p>{errors.email?.message}</p>
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <label htmlFor="age">Age:</label>
+          <input
+            type="number"
+            id="age"
+            {...register("age", {
+              valueAsNumber: true,
+              required: {
+                value: true,
+                message: "Age is required",
+              },
+              min: { value: 1, message: "Min age is 1" },
+              max: { value: 120, message: "Max age is 120" },
+            })}
+            className={`border p-2 ${
+              errors.age ? "border-red-500" : "border-gray-300"
+            }`}
+          />
+          <p>{errors.age?.message}</p>
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <label htmlFor="dob">Date of Birth:</label>
+          <input
+            type="date"
+            id="dob"
+            {...register("dob", {
+              required: {
+                value: true,
+                message: "Date of Birth is required",
+              },
+              valueAsDate: true,
+            })}
+            className={`border p-2 ${
+              errors.dob ? "border-red-500" : "border-gray-300"
+            }`}
+          />
+          <p>{errors.dob?.message}</p>
         </div>
 
         <div className="flex flex-col gap-2">
