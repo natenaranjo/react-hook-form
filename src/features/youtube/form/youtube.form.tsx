@@ -1,7 +1,8 @@
 "use client";
 
+import { useForm, useFieldArray } from "react-hook-form";
 import { DevTool } from "@hookform/devtools";
-import { useForm } from "react-hook-form";
+import { Each } from "@/components/general/each";
 
 type FormValues = {
   username: string;
@@ -12,6 +13,9 @@ type FormValues = {
     facebook: string;
   };
   phoneNumbers: string[];
+  phNumbers: {
+    number: string;
+  }[];
 };
 
 let renderCount = 0;
@@ -27,6 +31,7 @@ const YoutubeForm = () => {
         facebook: "Codevolution",
       },
       phoneNumbers: ["", ""],
+      phNumbers: [{ number: "" }],
     },
     mode: "onBlur",
   });
@@ -34,8 +39,17 @@ const YoutubeForm = () => {
   const { control, formState, handleSubmit, register } = form;
   const { errors } = formState;
 
+  const { fields, append, remove } = useFieldArray({
+    name: "phNumbers",
+    control,
+  });
+
   const onSubmit = (data: FormValues) => {
     console.info("Form submitted:", data);
+  };
+
+  const handleAddPhoneNumber = () => {
+    append({ number: "" });
   };
 
   renderCount++;
@@ -157,6 +171,45 @@ const YoutubeForm = () => {
             {...register("phoneNumbers.1")}
             className={`border p-2 border-gray-300`}
           />
+        </div>
+
+        <div>
+          <label htmlFor="phNumbers" className="flex justify-between">
+            List of Phone Numbers
+            <button
+              type="button"
+              onClick={handleAddPhoneNumber}
+              className="text-blue-500 hover:underline"
+            >
+              Add Phone Number
+            </button>
+          </label>
+
+          <div>
+            <Each
+              of={fields}
+              render={(item, index) => (
+                <li key={item.id} className="flex gap-2 mb-2">
+                  <input
+                    type="text"
+                    {...register(`phNumbers.${index}.number` as const, {
+                      required: "Phone number is required",
+                    })}
+                    className="border p-2 border-gray-300 flex-1"
+                  />
+                  {index > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => remove(index)}
+                      className="text-red-500 hover:underline"
+                    >
+                      Remove
+                    </button>
+                  )}
+                </li>
+              )}
+            />
+          </div>
         </div>
 
         <div className="flex justify-center">
