@@ -64,6 +64,13 @@ const YoutubeForm = () => {
                 value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
                 message: "Invalid email address",
               },
+              validate: {
+                notAdmin: (fieldValue) =>
+                  fieldValue !== "admin@example.com" || "Email is not allowed",
+                notBlacklisted: (fieldValue) =>
+                  !fieldValue.endsWith("baddomain.com") ||
+                  "This domain is not supported",
+              },
             })}
             className={`border p-2 ${
               errors.email ? "border-red-500" : "border-gray-300"
