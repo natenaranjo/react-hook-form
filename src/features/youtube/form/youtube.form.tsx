@@ -1,6 +1,6 @@
 "use client";
 
-import { useForm, useFieldArray } from "react-hook-form";
+import { useForm, useFieldArray, FieldErrors } from "react-hook-form";
 import { DevTool } from "@hookform/devtools";
 import { Each } from "@/components/general/each";
 import { useEffect } from "react";
@@ -60,6 +60,10 @@ const YoutubeForm = () => {
     console.info("Form submitted:", data);
   };
 
+  const onError = (errors: FieldErrors<FormValues>) => {
+    console.error("Form errors:", errors);
+  };
+
   const handleAddPhoneNumber = () => {
     append({ number: "" });
   };
@@ -92,7 +96,7 @@ const YoutubeForm = () => {
       <p className="mb-4">Render Count: {renderCount / 2}</p>
 
       <form
-        onSubmit={handleSubmit(onSubmit)}
+        onSubmit={handleSubmit(onSubmit, onError)}
         noValidate
         className="flex flex-col gap-4"
       >
