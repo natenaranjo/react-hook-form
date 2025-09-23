@@ -55,6 +55,7 @@ const YoutubeForm = () => {
     setValue,
     watch,
     reset,
+    trigger,
   } = form;
 
   const {
@@ -332,6 +333,14 @@ const YoutubeForm = () => {
             className="w-1/2 rounded-2xl bg-gray-500 px-4 py-2 text-white hover:bg-gray-600"
           >
             Set Field
+          </button>
+
+          <button
+            type="button"
+            onClick={() => trigger()}
+            className="w-1/2 rounded-2xl bg-gray-500 px-4 py-2 text-white hover:bg-gray-600"
+          >
+            Validate
           </button>
 
           <button
