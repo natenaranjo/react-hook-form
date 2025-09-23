@@ -3,6 +3,7 @@
 import { useForm, useFieldArray } from "react-hook-form";
 import { DevTool } from "@hookform/devtools";
 import { Each } from "@/components/general/each";
+import { useEffect } from "react";
 
 type FormValues = {
   username: string;
@@ -37,10 +38,9 @@ const YoutubeForm = () => {
       age: 0,
       dob: new Date(),
     },
-    mode: "onBlur",
   });
 
-  const { control, formState, handleSubmit, register } = form;
+  const { control, formState, handleSubmit, register, watch } = form;
   const { errors } = formState;
 
   const { fields, append, remove } = useFieldArray({
@@ -56,10 +56,18 @@ const YoutubeForm = () => {
     append({ number: "" });
   };
 
+  useEffect(() => {
+    const subscription = watch((value) => {
+      console.info("Form values changed:", value);
+    });
+    return () => subscription.unsubscribe();
+  }, [watch]);
+
   renderCount++;
   return (
     <div className="w-full max-w-md p-4">
       <h1 className="text-2xl font-bold">Youtube Form</h1>
+
       <p className="mb-4">Render Count: {renderCount / 2}</p>
 
       <form
