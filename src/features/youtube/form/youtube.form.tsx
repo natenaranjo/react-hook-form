@@ -160,6 +160,13 @@ const YoutubeForm = () => {
                 notBlacklisted: (fieldValue) =>
                   !fieldValue.endsWith("baddomain.com") ||
                   "This domain is not supported",
+                emailAvailable: async (fieldValue) => {
+                  await new Promise((resolve) => setTimeout(resolve, 1000));
+                  return (
+                    fieldValue !== "taken@example.com" ||
+                    "Email is not available"
+                  );
+                },
               },
             })}
             className={`border p-2 ${
